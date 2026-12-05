@@ -245,7 +245,9 @@ export function GameScreen({ config, onExit }: { config: GameConfig; onExit: () 
   const subOf = (s: Side) =>
     vsBot && s === botColor ? `Rating ${LEVELS[config.level].elo}${thinking ? ' · thinking…' : ''}` : s === 'w' ? 'White' : 'Black';
 
-  const PlayerBar = ({ side }: { side: Side }) => (
+  // Plain render helper, not a component: a component declared here would be a new type on every
+  // render (the clock ticks constantly), remounting the bar and making the piece images flash on mobile.
+  const playerBar = (side: Side) => (
     <div className={`player glass ${turn === side && !result ? 'active' : ''}`}>
       <div className={`avatar ${side}`}>
         <div className="mini"><Piece kind="k" side={side} /></div>
@@ -275,7 +277,7 @@ export function GameScreen({ config, onExit }: { config: GameConfig; onExit: () 
 
       <main className="game-main">
         <div className="board-col">
-          <PlayerBar side={topSide} />
+          {playerBar(topSide)}
           <div className="board-wrap">
             <Board
               fen={fen}
@@ -334,7 +336,7 @@ export function GameScreen({ config, onExit }: { config: GameConfig; onExit: () 
               </div>
             )}
           </div>
-          <PlayerBar side={bottomSide} />
+          {playerBar(bottomSide)}
         </div>
 
         <aside className="panel-col">
