@@ -368,3 +368,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 /* Captured white pieces sit on dark slate, captured black pieces on light slate — like their board squares. */
 .captured.caps-w { background: linear-gradient(135deg, #626774, #4f535e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
 .captured.caps-b { background: linear-gradient(135deg, #b1b4ba, #9a9da4); }
+
+/* Anti-flicker for the player bars on mobile. The clock text changes every second; with a
+   backdrop blur on the bar, mobile browsers repaint the whole layer and re-rasterise the
+   filtered piece images inside it, so they flash. The bar is near-opaque, so the blur is dropped,
+   the piece tiles get their own compositing layers, and the clock keeps a fixed width so the
+   captured row never reflows as the digits change. */
+.player.glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.player .avatar, .player .captured { transform: translateZ(0); backface-visibility: hidden; }
+.player .clock { flex: none; min-width: 4.6em; text-align: center; font-variant-numeric: tabular-nums; contain: layout paint; }
